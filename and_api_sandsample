@@ -1,0 +1,9 @@
+ id |          created_at           |                                                          mineral_composition                                                          
+----+-------------------------------+---------------------------------------------------------------------------------------------------------------------------------------
+ 47 | 2025-12-09 06:31:20.644246+00 | {"Unclassified/Other": 4.5, "Heavy Minerals (Black)": 0.5, "Biogenic/Carbonate (White)": 10.2, "Siliciclastic/Quartz (Yellow)": 84.8}
+ 46 | 2025-12-09 06:06:09.799571+00 | {"Unclassified/Other": 4.5, "Heavy Minerals (Black)": 0.5, "Biogenic/Carbonate (White)": 10.2, "Siliciclastic/Quartz (Yellow)": 84.8}
+ 45 | 2025-12-09 06:01:37.117961+00 | {"Unclassified/Other": 4.5, "Heavy Minerals (Black)": 0.5, "Biogenic/Carbonate (White)": 10.2, "Siliciclastic/Quartz (Yellow)": 84.8}
+ 44 | 2025-12-09 06:01:22.525094+00 | {"Unclassified/Other": 4.5, "Heavy Minerals (Black)": 0.5, "Biogenic/Carbonate (White)": 10.2, "Siliciclastic/Quartz (Yellow)": 84.8}
+ 43 | 2025-12-09 05:36:39.688441+00 | {"Unclassified/Other": 4.5, "Heavy Minerals (Black)": 0.5, "Biogenic/Carbonate (White)": 10.2, "Siliciclastic/Quartz (Yellow)": 84.8}
+(5 rows)
+
