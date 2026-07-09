@@ -133,7 +133,7 @@ There is no `requirements.txt` in this repo yet; the packages above are inferred
 
 ## Configuration
 
-`config/settings.py` currently hardcodes the AWS RDS database credentials and AWS S3 access keys directly in source rather than reading them from the environment. Move `SECRET_KEY`, `DATABASES['default']['PASSWORD']`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` to environment variables before treating this as production-ready, and rotate any keys that have already been committed.
+Copy `.env.example` to `.env` and set your own values for `DJANGO_SECRET_KEY`, `DB_PASSWORD`, `DB_HOST`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. `config/settings.py` reads all of these from the environment rather than hardcoding them.
 
 ## Running Locally
 

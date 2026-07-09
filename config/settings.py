@@ -5,12 +5,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-hackathon-key-replace-later'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-hackathon-key-replace-later')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '*').split(',') if h]
 
 # ------------------------------------------------------------
 # INSTALLED APPS
@@ -75,11 +75,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres',
-        'USER': 'postgres',
-        'PASSWORD': 'REDACTED_DB_PASSWORD',
-        'HOST': 'sih-db.cvcmoqku6w26.ap-south-1.rds.amazonaws.com',
-        'PORT': '5432',
+        'NAME': os.environ.get('DB_NAME', 'postgres'),
+        'USER': os.environ.get('DB_USER', 'postgres'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', ''),
+        'PORT': os.environ.get('DB_PORT', '5432'),
         'CONN_MAX_AGE': 600,
     }
 }
@@ -113,10 +113,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ------------------------------------------------------------
 # AWS S3 STORAGE CONFIG (CRITICAL FOR IMAGES)
 # ------------------------------------------------------------
-AWS_ACCESS_KEY_ID = 'REDACTED_AWS_ACCESS_KEY'
-AWS_SECRET_ACCESS_KEY = 'REDACTED_AWS_SECRET_KEY'
-AWS_STORAGE_BUCKET_NAME = 'kavya-sih-uploads'
-AWS_S3_REGION_NAME = 'ap-south-1'
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID', '')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY', '')
+AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME', 'kavya-sih-uploads')
+AWS_S3_REGION_NAME = os.environ.get('AWS_S3_REGION_NAME', 'ap-south-1')
 AWS_S3_FILE_OVERWRITE = False  # Don't overwrite files with same name
 
 # Tells Django to use S3 for file uploads (FileField/ImageField)
